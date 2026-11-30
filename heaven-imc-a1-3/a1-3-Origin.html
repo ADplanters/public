@@ -1,0 +1,513 @@
+<?
+header('Content-Type: text/html; charset=UTF-8');
+
+if($_POST["Update_type"]=="Update_now")
+{
+	$_POST["name"]=strip_tags($_POST["name"]);
+	$_POST["tel"]=strip_tags($_POST["tel"]);
+	$_POST["tel2"]=strip_tags($_POST["tel2"]);
+	$_POST["tel3"]=strip_tags($_POST["tel3"]);
+	$_POST["option1"]=strip_tags($_POST["option1"]);
+	$_POST["option2"]=strip_tags($_POST["option2"]);
+	$_POST["time"]=strip_tags($_POST["time"]);
+	
+	$SEND_DATA_ary=array();
+	$SEND_DATA_ary["ITEM"]="11";
+	$SEND_DATA_ary["DBname"]=$_POST["name"];
+	$SEND_DATA_ary["DBphone"]=$_POST["tel"]."-".$_POST["tel2"]."-".$_POST["tel3"];
+	$SEND_DATA_ary["DBfild1"]=$_POST["option1"];
+	$SEND_DATA_ary["DBfild2"]=$_POST["option2"];
+	$SEND_DATA_ary["DBfild3"]=$_POST["time"];
+	$SEND_DATA_ary["DBip"]=$_SERVER["REMOTE_ADDR"];
+
+	$ch = curl_init();
+	curl_setopt ($ch, CURLOPT_URL,"http://anonymus.kr/api/"); //전달할할 URL 
+	curl_setopt ($ch, CURLOPT_HEADER, false);
+	curl_setopt ($ch, CURLOPT_RETURNTRANSFER, 1);
+	curl_setopt ($ch, CURLOPT_CONNECTTIMEOUT, 5);
+	curl_setopt ($ch, CURLOPT_POST, 1);
+	curl_setopt ($ch, CURLOPT_POSTFIELDS, $SEND_DATA_ary);
+	curl_setopt ($ch, CURLOPT_TIMEOUT, 5);
+	curl_exec ($ch);
+	curl_close ($ch);
+?>
+	<script>
+	// alert("금등 종복 받아보기 신청이 완료되었습니다.");
+	location.href="success.html";
+	</script>
+<?
+	exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <!-- Google tag (gtag.js) //헤븐계정 페이지조회 태그 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RE16GE31QZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-RE16GE31QZ');
+</script>
+
+<!-- Google tag (gtag.js) //다비계정 페이지조회 태그 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-11440726914"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-11440726914');
+</script>
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>헤븐컴퍼니</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/static/woff2/SUIT.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/f8f74f011f.js" crossorigin="anonymous"></script>
+
+    <link rel="apple-touch-icon" sizes="57x57" href="images/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="images/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="images/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="images/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="images/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="images/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="images/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="images/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"  href="images/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="manifest" href="images/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="images/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+</head>
+<body>
+  <div class="wrap">
+    <div class="content-1 img-box">
+      <img src="images/00.png" alt="">
+    </div>
+
+    <!-- <div class="modal">
+      <div class="modal-content">
+        <div class="modal-body">
+          <h2>헤븐투자그룹</h2>
+          <hr>
+          <img src="images/logo.jpg" alt="헤븐컴퍼니">
+          <h3>내일 급등 종목 받아보기</h3>
+          <p class="caption">
+            *해당 정보를 입력하시면 분석된 종목을 제공해드립니다.
+          </p>
+          <form class="modal-form">
+            <div>
+              <input type="name" name="name" placeholder="이름을 입력해 주세요">
+            </div>
+            <div class="tellnum">
+              <select name="tel" id="tel">
+                <option value="010">010</option>
+                <option value="011">011</option>
+                <option value="016">016</option>
+                <option value="017">017</option>
+                <option value="018">018</option>
+                <option value="019">019</option>
+              </select>
+              <span>-</span>
+              <input type="tel" name="tel2" placeholder="" maxlength="4">
+              <span>-</span>
+              <input type="tel" name="tel3" placeholder="" maxlength="4">
+            </div>
+  
+            <ul class="radioBox">
+              <li>
+                <ul class="invest">
+                  <li class="invest-tit">투자유형</li>
+                  <li>
+                    <ul class="investType-option">
+                      <li>
+                        <input type="radio" id="shortHit" name="option1">
+                        <label for="shortHit" class="radio">단타</label>
+                      </li>
+          
+                      <li>
+                        <input type="radio" id="longHit" name="option1">
+                        <label for="longHit" class="radio">장기</label>
+                      </li>
+          
+                      <li>
+                        <input type="radio" id="principalRecovery" name="option1">
+                        <label for="principalRecovery" class="radio">원금회복</label>
+                      </li>
+          
+                      <li>
+                        <input type="radio" id="beginner" name="option1">
+                        <label for="beginner" class="radio">초보</label>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+    
+              <li>
+                <ul class="invest">
+                  <li class="invest-tit">투자금액</li>
+                  <li>
+                    <ul class="investType-option">
+                      <li>
+                        <input type="radio" id="investOption1" name="option2">
+                        <label for="investOption1" class="radio">1천이하</label>
+                      </li>
+          
+                      <li>
+                        <input type="radio" id="investOption2" name="option2">
+                        <label for="investOption2" class="radio">2천이하</label>
+                      </li>
+          
+                      <li>
+                        <input type="radio" id="investOption3" name="option2">
+                        <label for="investOption3" class="radio">5천이상</label>
+                      </li>
+          
+                      <li>
+                        <input type="radio" id="investOption4" name="option2">
+                        <label for="investOption4" class="radio">계좌없음</label>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+  
+              <li>
+                <ul class="source-path">
+                  <li>경로</li>
+                  <li>
+                    <input type="radio" id="sourcePath1" name="source1">
+                    <label for="source1" class="radio">H_01</label>
+                  </li>
+                  <li>
+                    <input type="radio" id="sourcePath2" name="source2">
+                    <label for="source2" class="radio">H_02</label>
+                  </li>
+                  <li>
+                    <input type="radio" id="sourcePath3" name="source3">
+                    <label for="source3" class="radio">H_03</label>
+                  </li>
+                  <li>
+                    <input type="radio" id="sourcePath4" name="source4">
+                    <label for="source4" class="radio">H_04</label>
+                  </li>
+                  <li>
+                    <input type="radio" id="sourcePath5" name="source5" checked>
+                    <label for="source5" class="radio">H_05</label>
+                  </li>
+                </ul>
+              </li>
+              
+              <li>
+                <ul class="invest">
+                  <li class="invest-tit">관심주식</li>
+                  <li class="invest-inter">
+                    <ul>
+                      <li class="investType-option ratio-select">
+                        <select name="time" id="time">
+                          <option value="전기차 수소차 관련주">전기차 수소차 관련주</option>
+                            <option value="수소에너지 및 연료전지 관련주">수소에너지 및 연료전지 관련주</option>
+                            <option value="인터넷 기술 및 클라우드 컴퓨팅 관련주">인터넷 기술 및 클라우드 컴퓨팅 관련주</option>
+                            <option value="생명과학 및 바이오테크놀로지 관련주">생명과학 및 바이오테크놀로지 관련주</option>
+                            <option value="플랫폼 경제 및 디지털 결제 관련주">플랫폼 경제 및 디지털 결제 관련주</option>
+                            <option value="환경, 사회, 거버넌스 (ESG)">환경, 사회, 거버넌스 (ESG)</option>
+                            <option value="인공지능 (AI) 및 자동화 기술 관련주">인공지능 (AI) 및 자동화 기술 관련주</option>
+                        </select>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+              
+            <ul class="check_box">
+              <li class="checkBox check01">
+                <label class="checkAllBtn">
+                  아래 전체약관에 동의합니다.
+                  <input type="checkbox" name="chkAll" id="chkAll" class="chkAll">
+                  <em></em>
+                </label>
+              </li>
+              <li class="checkBox check02">
+                <label class="checkBtn">
+                  <span>개인정보 수집 및 활용동의(필수)</span>
+                  <a href="privacy-1.html" target="_blank">[보기]</a>
+                  <input type="checkbox" name="chk" class="chk">
+                  <em></em>
+                </label>
+              </li>
+              <li class="checkBox check03">
+                <label class="checkBtn">
+                  <span>개인정보 제 3자 제공동의(필수)</span>
+                  <a href="privacy-3.html" target="_blank">[보기]</a>
+                  <input type="checkbox" name="chk" class="chk">
+                  <em></em>
+                </label>
+              </li>
+              <li class="checkBox check04">
+                <label class="checkBtn">
+                  <span>광고성 문자메세지 수신동의(필수)</span>
+                  <a href="privacy-2.html" target="_blank">[보기]</a>
+                  <input type="checkbox" name="chk" class="chk">
+                  <em></em>
+                </label>
+              </li>
+          </ul>
+  
+          </form>
+          <a class="btn-guide" href="#"><em>관심 종목</em> 받아보기</a>
+        </div>
+      </div>
+    </div> -->
+
+    <div class="modal-content">
+      <div class="form-title">
+        <h2>헤븐컴퍼니</h2>
+        <h3>3일간 급등주 무료받기!</h3>
+        <p class="caption">
+          *실제 수익실현이 가능한 종목을 3일간 추천해드립니다
+        </p>
+      </div>
+      <form class="form-body" action="<?=$_SERVER["PHP_SELF"]?>" method="post">
+          <input name="Update_type" type="hidden" value="Update_now">
+        <div>
+          <input type="name" name="name" placeholder="이름을 입력해 주세요">
+        </div>
+
+        <div class="tellnum">
+          <select name="tel" id="tel">
+            <option value="010">010</option>
+            <option value="011">011</option>
+            <option value="016">016</option>
+            <option value="017">017</option>
+            <option value="018">018</option>
+            <option value="019">019</option>
+          </select>
+          <span>-</span>
+          <input type="tel" name="tel2" placeholder="" maxlength="4">
+          <span>-</span>
+          <input type="tel" name="tel3" placeholder="" maxlength="4">
+        </div>
+
+        <ul class="radioBox">
+          <li>
+            <ul class="invest">
+              <li>투자유형</li>
+              <li>
+                <ul class="investType-option">
+                  <li>
+                    <input type="radio" id="shortHit" name="option1">
+                    <label for="shortHit" class="radio">단타</label>
+                  </li>
+      
+                  <li>
+                    <input type="radio" id="longHit" name="option1">
+                    <label for="longHit" class="radio">장기</label>
+                  </li>
+      
+                  <li>
+                    <input type="radio" id="principalRecovery" name="option1">
+                    <label for="principalRecovery" class="radio">원금회복</label>
+                  </li>
+      
+                  <li>
+                    <input type="radio" id="beginner" name="option1">
+                    <label for="beginner" class="radio">초보</label>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+
+          <li>
+            <ul class="invest">
+              <li>투자금액</li>
+              <li>
+                <ul class="investType-option">
+                  <li>
+                    <input type="radio" id="investOption1" name="option2">
+                    <label for="investOption1" class="radio">1천이하</label>
+                  </li>
+      
+                  <li>
+                    <input type="radio" id="investOption2" name="option2">
+                    <label for="investOption2" class="radio">2천이하</label>
+                  </li>
+      
+                  <li>
+                    <input type="radio" id="investOption3" name="option2">
+                    <label for="investOption3" class="radio">5천이상</label>
+                  </li>
+      
+                  <li>
+                    <input type="radio" id="investOption4" name="option2">
+                    <label for="investOption4" class="radio">계좌없음</label>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+
+          <li>
+            <ul class="source-path">
+              <li>경로</li>
+              <li>
+                <input type="radio" id="sourcePath1" name="source1">
+                <label for="source1" class="radio">H_01</label>
+              </li>
+              <li>
+                <input type="radio" id="sourcePath2" name="source2" checked>
+                <label for="source2" class="radio">H_02</label>
+              </li>
+              <li>
+                <input type="radio" id="sourcePath3" name="source3">
+                <label for="source3" class="radio">H_03</label>
+              </li>
+            </ul>
+          </li>
+          
+          <li>
+            <ul class="invest invest-time">
+              <li><span>관심주</span></li>
+              <li>
+                <ul>
+                  <li class="investType-option ratio-select">
+                    <select name="time" id="time">
+                      <option value="전기차 수소차 관련주">전기차 수소차 관련주</option>
+                      <option value="수소에너지 및 연료전지 관련주">수소에너지 및 연료전지 관련주</option>
+                      <option value="인터넷 기술 및 클라우드 컴퓨팅 관련주">인터넷 기술 및 클라우드 컴퓨팅 관련주</option>
+                      <option value="생명과학 및 바이오테크놀로지 관련주">생명과학 및 바이오테크놀로지 관련주</option>
+                      <option value="플랫폼 경제 및 디지털 결제 관련주">플랫폼 경제 및 디지털 결제 관련주</option>
+                      <option value="환경, 사회, 거버넌스 (ESG)">환경, 사회, 거버넌스 (ESG)</option>
+                      <option value="인공지능 (AI) 및 자동화 기술 관련주">인공지능 (AI) 및 자동화 기술 관련주</option>
+                    </select>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+          
+        <ul class="check_box">
+          <li class="checkBox check01">
+            <label class="checkAllBtn">
+              아래 전체약관에 동의합니다.
+              <input type="checkbox" name="chkAll" id="chkAll" class="chkAll">
+              <em></em>
+            </label>
+          </li>
+          <li class="checkBox check02">
+            <label class="checkBtn">
+              <span>개인정보 수집 및 활용동의(필수)</span>
+              <a href="privacy-1.html" target="_blank">[보기]</a>
+              <input type="checkbox" name="chk" class="chk">
+              <em></em>
+            </label>
+          </li>
+          <li class="checkBox check03">
+            <label class="checkBtn">
+              <span>개인정보 제 3자 제공동의(필수)</span>
+              <a href="privacy-3.html" target="_blank">[보기]</a>
+              <input type="checkbox" name="chk" class="chk">
+              <em></em>
+            </label>
+          </li>
+          <li class="checkBox check04">
+            <label class="checkBtn">
+              <span>광고성 문자메세지 수신동의(필수)</span>
+              <a href="privacy-2.html" target="_blank">[보기]</a>
+              <input type="checkbox" name="chk" class="chk">
+              <em></em>
+            </label>
+          </li>
+      </ul>
+
+      </form>
+        <a href="#none" class="btn-guide">
+          <span>
+            <em>VIP 무료체험</em>
+            신청하기
+          </span>
+        </a>
+    </div>
+
+    
+    <div class="content-mid">
+      <div class="percent">
+        <p><span id="percent">0</span><span>&#37;</span></p>
+        <div class="percentBg"></div>
+      </div>
+  
+      <div class="content-2">
+        <ul id="counts">
+          <li>
+            <p>
+              <strong id="count1">0</strong>
+              <span>누적</span>수익률 <em>&#37;</em>
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong id="count2">0</strong>
+              <span>평균</span>수익률 <em>&#37;</em>
+            </p>
+          </li>
+          <li>
+            <p>
+              <strong id="count3">0</strong>
+              <span>총누적</span>회원수 <em>명</em>
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="img-box">
+      <img src="images/03.jpg" alt="">
+    </div>
+
+
+  </div>
+
+  <footer>
+    <div class="infomation">
+      <div>
+        <ul>
+          <li>주식거래 플랫폼별 수수료 약식안내</li>
+          <li>키움증권 영웅문 - 0.015%</li>
+          <li>삼성증권 mPOP - 50만원 미만0.497216%</li>
+          <li>NH투자증권 나무 - 제휴은형 계좌전용 0.015%</li>
+        </ul>
+      </div>
+      
+      <p>
+        * 개인에 따라 주가결과는 달라질 수 있으며
+        서비스 이용에 따른 최종책임은 이용자에게 있으니
+        투자자 자신의 판단과 책임하에 최종결정을 하시기 바랍니다.
+      </p>
+      <ul>
+        <li>업체명 : 주식회사 헤븐컴퍼니 | 대표자 : 천지훈</li>
+        <li>사업자번호 : 756-86-0111111</li>
+        <li>대표번호 : 1644-9177</li>
+        <li>이메일 : investment@heaven2011.co.kr</li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/jquery-3.7.0.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
