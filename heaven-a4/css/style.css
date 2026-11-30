@@ -1,0 +1,373 @@
+@import url(common.css);
+
+@font-face {
+  font-family: 'RixYeoljeongdo_Regular';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2102-01@1.0/RixYeoljeongdo_Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ChangwonDangamAsac';
+  font-weight: normal;
+  font-style: normal;
+  src: url('https://cdn.jsdelivr.net/gh/webfontworld/changwon/ChangwonDangamAsac.eot');
+  src: url('https://cdn.jsdelivr.net/gh/webfontworld/changwon/ChangwonDangamAsac.eot?#iefix') format('embedded-opentype'),
+      url('https://cdn.jsdelivr.net/gh/webfontworld/changwon/ChangwonDangamAsac.woff2') format('woff2'),
+      url('https://cdn.jsdelivr.net/gh/webfontworld/changwon/ChangwonDangamAsac.woff') format('woff'),
+      url('https://cdn.jsdelivr.net/gh/webfontworld/changwon/ChangwonDangamAsac.ttf') format("truetype");
+  font-display: swap;
+}
+
+.wrap{
+  width: 100%;
+  max-width: 100%;
+  white-space: nowrap;
+  color: #1a1a1a;
+}
+
+.tit-wrap{
+  font-family: 'RixYeoljeongdo_Regular';
+  font-weight: 100;
+  text-align: center;
+}
+
+.wrap .section{
+  width: 100%;
+  height: 100%;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity .5s ease-in-out;
+}
+
+.wrap .section .contain{
+  width: 100%;
+  /* height: calc(100% - 50px); */
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin: 0 16px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+@media (min-width: 768px){
+  .wrap .section .contain{
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 300px){
+  .wrap .section .contain{
+    padding: 0;
+    margin: 0;
+  }
+}
+
+.clip-box{
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  background: #eee;
+  overflow: hidden;
+  position: relative;
+  background: url(../images/bg01.png) no-repeat center;
+  background-size: cover;
+}
+
+.clip-box .top-section{
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.clip-box img{
+  /* position: absolute; */
+  width: 100%;
+  margin-top: 120px;
+  object-position: right;
+  object-fit: cover;
+}
+
+@font-face {
+  font-family: 'NanumBrush';
+  font-weight: normal; 
+  font-style: normal; 
+  src: url(https://cdn.jsdelivr.net/gh/webfontworld/naver/NanumBrush.woff2) format('woff2');
+  font-display: swap;
+}
+
+/* Form ---------------------------------------------------- */
+
+.modal-form{
+  background-color: #fafafa;
+  padding: 80px 20px;
+  width: calc(100% - 32px);
+  margin: auto;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  transform: translateY(-15%);
+}
+/* 
+form{
+  white-space: normal;
+  width: 100%;
+} */
+
+form input[type=name]{
+  width: 100%;
+  padding: 8px;
+  outline: none;
+  box-sizing: border-box;
+  border: 1px solid #4343ff;
+  border-radius: 5px;
+  transition: 0.35s;
+}
+
+.tellnum{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tellnum input[type=tel],
+.tellnum select[name=tel]{
+  width: 100%;
+  outline: none;
+  box-sizing: border-box;
+  border: 1px solid #4343ff;
+  border-radius: 5px;
+  transition: 0.35s;
+  padding: 8px;
+}
+
+input:autofill,
+input:autofill:hover,
+input:autofill:focus,
+input:autofill:active {
+	-webkit-text-fill-color: #000;
+  -webkit-box-shadow: 0 0 0px 1000px #fff inset;
+  box-shadow: 0 0 0px 1000px #fff inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+form :is(input[type=name],input[type=tel]):focus::placeholder{
+  opacity: 0;
+  transition: 0.2s;
+}
+
+.tellnum span{
+  margin: 5px;
+}
+
+.investType-option{
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width:380px){
+  .radio-box .investType-option{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 5px;
+  }
+}
+
+.investType-option li{flex: 1;}
+
+.investType-option select[name=type]{
+  width: 100%;
+  text-align: center;
+  padding: 8px;
+  border: 1px solid #4343ff;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.check-box{
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
+}
+.form-tit{
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.name, .invest, .tellnum, .check-box{
+  margin-top: 30px;
+}
+
+.investType-option input[type=radio],
+.checkBox .checkBtn input[name=chk],
+.checkBox .checkAllBtn input[name=chkAll]{
+  display: none;
+}
+.investType-option input[type=radio]+em,
+.checkBox .checkBtn input[name=chk]+em,
+.checkBox .checkAllBtn input[name=chkAll]+em{
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background: url(../images/check-btn.png) no-repeat;
+  background-position: left;
+  margin-right: 5px;
+  transform: translateY(4px);
+}
+
+.investType-option input[type=radio]:checked+em,
+.checkBox .checkBtn input[name=chk]:checked+em,
+.checkBox .checkAllBtn input[name=chkAll]:checked+em{
+  background-position: right;
+}
+
+.check-box .checkBtn{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.check-box .checkBtn p{display: inline;}
+
+.check-box .checkBtn p span{cursor: pointer;}
+
+.btn-guide{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.btn-guide button{
+  outline: none;
+  border: none;
+  background-color: #4343ff;
+  color: #fafafa;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-family: 'NanumSquare', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+@media (max-width: 300px){
+  .form-tit{font-size: 14px;}
+  .check-box .checkBtn p{
+    font-size: 12px;
+  }
+
+  .name, .invest, .tel-wrap, .check-box{
+    margin-top: 15px;
+  }
+  .check-box{
+    gap: 5px;
+  }
+}
+
+.modal{
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+}
+
+.modal .modal-content{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 80%;
+  height: 50%;
+  background-color: #fafafa;
+  border-radius: 25px;
+  z-index: 2222;
+}
+
+.modal .modal-content .btn-close{
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 20px;
+}
+
+.modal .modal-content .modal-tit{
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.modal .modal-content .modal-body{
+  border: 1px solid #eee;
+  border-radius: 20px;
+  width: 90%;
+  height: 75%;
+  overflow-y: scroll;
+  position: absolute;
+  bottom: 17px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 15px;
+  word-break: keep-all;
+}
+
+@media (max-width: 600px){
+  .modal-form .radioBox .invest .investType-option{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+  }
+  .modal-form .radioBox .invest .investType-option.ratio-select{
+    grid-template-columns: repeat(1, 1fr);
+    margin-bottom: 5px;
+  }
+  .check_box{
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 300px) {
+  .check_box{
+    font-size: 10px;
+  }
+}
+
+.checkBox{
+  position: relative;
+  margin-bottom: 5px;
+}
+.checkBtn em,
+.checkAllBtn em{
+  position: absolute;
+  bottom: 3px;
+  right: 0;
+}
+
+.btn-guide{
+  outline: none;
+  border: none;
+  background-color: #4343ff;
+  color: #fafafa;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-family: 'NanumSquare', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+}

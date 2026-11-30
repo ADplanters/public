@@ -1,0 +1,582 @@
+<?
+header('Content-Type: text/html; charset=UTF-8');
+
+if($_POST["Update_type"]=="Update_now")
+{
+	$_POST["name"]=strip_tags($_POST["name"]);
+	$_POST["tel"]=strip_tags($_POST["tel"]);
+	$_POST["tel2"]=strip_tags($_POST["tel2"]);
+	$_POST["tel3"]=strip_tags($_POST["tel3"]);
+	$_POST["option1"]=strip_tags($_POST["option1"]);
+	$_POST["option2"]=strip_tags($_POST["option2"]);
+	$_POST["time"]=strip_tags($_POST["time"]);
+	
+	$SEND_DATA_ary=array();
+	$SEND_DATA_ary["ITEM"]="1";
+	$SEND_DATA_ary["DBname"]=$_POST["name"];
+	$SEND_DATA_ary["DBphone"]=$_POST["tel"]."-".$_POST["tel2"]."-".$_POST["tel3"];
+	$SEND_DATA_ary["DBfild1"]=$_POST["option1"];
+	$SEND_DATA_ary["DBfild2"]=$_POST["option2"];
+	$SEND_DATA_ary["DBfild3"]=$_POST["time"];
+	$SEND_DATA_ary["DBip"]=$_SERVER["REMOTE_ADDR"];
+
+	$ch = curl_init();
+	curl_setopt ($ch, CURLOPT_URL,"http://anonymus.kr/api/"); //전달할할 URL 
+	curl_setopt ($ch, CURLOPT_HEADER, false);
+	curl_setopt ($ch, CURLOPT_RETURNTRANSFER, 1);
+	curl_setopt ($ch, CURLOPT_CONNECTTIMEOUT, 5);
+	curl_setopt ($ch, CURLOPT_POST, 1);
+	curl_setopt ($ch, CURLOPT_POSTFIELDS, $SEND_DATA_ary);
+	curl_setopt ($ch, CURLOPT_TIMEOUT, 5);
+	curl_exec ($ch);
+	curl_close ($ch);
+?>
+	<script>
+	// alert("금등 종복 받아보기 신청이 완료되었습니다.");
+	location.href="success.html";
+	</script>
+<?
+	exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heaven</title>
+  <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUITE/fonts/variable/woff2/SUITE-Variable.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pageable/0.6.8/pageable.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <script src="https://kit.fontawesome.com/f8f74f011f.js" crossorigin="anonymous"></script>
+
+  <link rel="apple-touch-icon" sizes="57x57" href="images/logo/apple-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="images/logo/apple-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="images/logo/apple-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="images/logo/apple-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="images/logo/apple-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="images/logo/apple-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="images/logo/apple-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="images/logo/apple-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/logo/apple-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="192x192"  href="images/android-icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/logo/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/logo/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/logo/favicon-16x16.png">
+  <link rel="manifest" href="images/logo/manifest.json">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="images/logo/ms-icon-144x144.png">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <main class="wrap">
+    <section id="sec1" class="section section1">
+      <div class="contain">
+        <div class="clip-box">
+          <div class="top-section">
+            <img src="images/main09.png" alt="헤븐컴퍼니">
+          </div>
+
+          <form class="modal-form">
+            <ul class=tit-wrap>
+              <li class="tit-2">오직, 헤븐컴퍼니</li>
+              <li class="tit-1">고객님을 위한 무료혜택</li>
+            </ul>
+
+            <form class="modal-form" action="<?=$_SERVER["PHP_SELF"]?>" method="post">
+              <input name="Update_type" type="hidden" value="Update_now">
+              
+            <div>
+              <input type="name" name="name" placeholder="이름을 입력해 주세요">
+            </div>
+            <div class="tellnum">
+              <select name="tel" id="tel">
+                <option value="010">010</option>
+                <option value="011">011</option>
+                <option value="016">016</option>
+                <option value="017">017</option>
+                <option value="018">018</option>
+                <option value="019">019</option>
+              </select>
+              <span>-</span>
+              <input type="tel" name="tel2" placeholder="" maxlength="4">
+              <span>-</span>
+              <input type="tel" name="tel3" placeholder="" maxlength="4">
+            </div>
+    
+            <ul class="radioBox">
+              <li>
+                <ul class="invest">
+                  <li>투자유형</li>
+                  <li>
+                    <ul class="investType-option">
+                      <li>
+                        <label for="shortHit" class="radio">
+                          <input type="radio" id="shortHit" name="option1" value="단타">
+                          단타
+                          <em></em>
+                        </label>
+                      </li>
+          
+                      <li>
+                        <label for="longHit" class="radio">
+                          <input type="radio" id="longHit" name="option1" value="장기">
+                          장기
+                          <em></em>
+                        </label>
+                      </li>
+          
+                      <li>
+                        <label for="principalRecovery" class="radio">
+                          <input type="radio" id="principalRecovery" name="option1" value="원금회복">
+                          원금회복
+                          <em></em>
+                        </label>
+                      </li>
+          
+                      <li>
+                        <label for="beginner" class="radio">
+                          <input type="radio" id="beginner" name="option1" value="초보">
+                          초보
+                          <em></em>
+                        </label>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+    
+              <li>
+                <ul class="invest">
+                  <li>투자금액</li>
+                  <li>
+                    <ul class="investType-option">
+                      <li>
+                        <label for="investOption1" class="radio">
+                          <input type="radio" id="investOption1" name="option2" value="1천이하">
+                          1천이하
+                          <em></em>
+                        </label>
+                      </li>
+          
+                      <li>
+                        <label for="investOption2" class="radio">
+                        <input type="radio" id="investOption2" name="option2" value="2천이하">
+                          2천이하
+                          <em></em>
+                        </label>
+                      </li>
+          
+                      <li>
+                        <label for="investOption3" class="radio">
+                          <input type="radio" id="investOption3" name="option2" value="5천이상">
+                          5천이상
+                          <em></em>
+                        </label>
+                      </li>
+          
+                      <li>
+                        <label for="investOption4" class="radio">
+                          <input type="radio" id="investOption4" name="option2" value="계좌없음">
+                          계좌없음
+                          <em></em>
+                        </label>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+    
+              <li>
+                <ul class="source-path">
+                  <li>경로</li>
+                  <li>
+                    <input type="radio" id="sourcePath1" name="source1">
+                    <label for="source1" class="radio">H_01</label>
+                  </li>
+                  <li>
+                    <input type="radio" id="sourcePath2" name="source2">
+                    <label for="source2" class="radio">H_02</label>
+                  </li>
+                  <li>
+                    <input type="radio" id="sourcePath3" name="source3">
+                    <label for="source3" class="radio">H_03</label>
+                  </li>
+                  <li>
+                    <input type="radio" id="sourcePath4" name="source4">
+                    <label for="source4" class="radio">H_04</label>
+                  </li>
+                  <li>
+                    <input type="radio" id="sourcePath5" name="source5" checked>
+                    <label for="source5" class="radio">H_05</label>
+                  </li>
+                </ul>
+              </li>
+              
+              <li>
+                <ul class="invest">
+                  <li>관심종목</li>
+                  <li>
+                    <ul>
+                      <li class="investType-option ratio-select">
+                        <select name="type" id="type">
+                          <option value="전기차 수소차 관련주">전기차 수소차 관련주</option>
+                          <option value="수소에너지 및 연료전지 관련주">수소에너지 및 연료전지 관련주</option>
+                          <option value="인터넷 기술 및 클라우드 컴퓨팅 관련주">인터넷 기술 및 클라우드 컴퓨팅 관련주</option>
+                          <option value="생명과학 및 바이오테크놀로지 관련주">생명과학 및 바이오테크놀로지 관련주</option>
+                          <option value="플랫폼 경제 및 디지털 결제 관련주">플랫폼 경제 및 디지털 결제 관련주</option>
+                          <option value="환경, 사회, 거버넌스 (ESG)">환경, 사회, 거버넌스 (ESG)</option>
+                          <option value="인공지능 (AI) 및 자동화 기술 관련주">인공지능 (AI) 및 자동화 기술 관련주</option>
+                        </select>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+              
+            <ul class="check_box">
+              <li class="checkBox check01">
+                <label class="checkAllBtn">
+                  아래 전체약관에 동의합니다.
+                  <input type="checkbox" name="chkAll" id="chkAll" class="chkAll">
+                  <em></em>
+                </label>
+              </li>
+              <li class="checkBox check02">
+                <label class="checkBtn">
+                  <span>개인정보 수집 및 활용동의(필수)</span>
+                  <a href="#none" class="privacy1">[보기]</a>
+                  <input type="checkbox" name="chk" class="chk">
+                  <em></em>
+                </label>
+              </li>
+              <li class="checkBox check03">
+                <label class="checkBtn">
+                  <span>개인정보 제 3자 제공동의(필수)</span>
+                  <a href="#none" class="privacy1">[보기]</a>
+                  <input type="checkbox" name="chk" class="chk">
+                  <em></em>
+                </label>
+              </li>
+              <li class="checkBox check04">
+                <label class="checkBtn">
+                  <span>광고성 문자메세지 수신동의(필수)</span>
+                  <a href="#none" class="privacy2">[보기]</a>
+                  <input type="checkbox" name="chk" class="chk">
+                  <em></em>
+                </label>
+              </li>
+          </ul>
+        </form>
+          <a class="btn-guide" href="#">신청하기</a>
+          
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal privacy1">
+    <div class="modal-content">
+      <a href="#none" class="btn-close"><i class="fa-solid fa-xmark"></i></a>
+      <div class="modal-tit">
+        개인정보 수집 및 활용동의
+      </div>
+      <div class="modal-body">
+        <div class="modal-body-inner">
+          <div class="modal-desc">
+            <p>'(주)헤븐컴퍼니'는 (이하 '회사'는) 고객님의 개인정보를 중요시하며, "정보통신망 이용촉진 및 정보보호"에 관한 법률을 준수하고 있습니다.</p>
+            
+            <p>회사는 개인정보처리방침을 통하여 고객님께서 제공하시는 개인정보가 어떠한 용도와 방식으로 이용되고 있으며, 개인정보보호를 위해 어떠한 조치가 취해지고 있는지 알려드립니다.</p>
+            
+            <p>회사는 개인정보처리방침을 개정하는 경우 웹사이트 공지사항(또는 개별공지)을 통하여 공지할 것입니다.</p>
+            
+            <p>본 방침은 : 2021 년 10 월 01 일 부터 시행됩니다.</p>
+            
+            <p>
+              <h2>1. 수집하는 개인정보 항목</h2>
+              회사는 상담 등을 위해 아래와 같은 개인정보를 수집하고 있습니다.
+            </p>
+            
+            <p>
+              온라인 문의
+              - 수집항목 : 이름, 연락처, 이메일, 문의내용 등
+            </p>
+            
+            <p>
+              <h2>2. 개인정보의 수집 및 이용목적</h2>
+              회사는 수집한 개인정보를 다음의 목적을 위해 활용합니다.
+              서비스 제공에 관한 계약 이행 및 서비스 제공에 따른 문의/답변
+            </p>
+            
+            <p>
+              <h2>3. 개인정보의 보유 및 이용기간</h2>
+              원칙적으로, 개인정보 수집 및 이용목적이 달성된 후에는 해당 정보를 지체 없이 파기합니다. 단, 관계법령의 규정에 의하여 보존할 필요가 있는 경우 회사는 아래와 같이 관계법령에서 정한 일정한 기간 동안 회원정보를 보관합니다.
+            </p>
+            
+            <p>보존 항목 및 결제기록 보존 근거</p>
+            
+            <ul>
+              <li>계약 또는 청약철회 등에 관한 기록 보존 기간 : 3년</li>
+              <li>계약 또는 청약철회 등에 관한 기록 : 5년 (전자상거래등에서의 소비자보호에 관한 법률)</li>
+              <li>대금결제 및 재화 등의 공급에 관한 기록 : 5년 (전자상거래등에서의 소비자보호에 관한 법률)</li>
+              <li>소비자의 불만 또는 분쟁처리에 관한 기록 : 3년 (전자상거래등에서의 소비자보호에 관한 법률)</li>
+            </ul>
+            <p>
+              <h2>4. 개인정보의 파기절차 및 방법</h2>
+              회사는 원칙적으로 개인정보 수집 및 이용목적이 달성된 후에는 해당 정보를 지체없이 파기합니다. 파기절차 및 방법은 다음과 같습니다.
+            </p>
+            
+            <p>파기절차</p>
+            <p>회원님이 회원가입 등을 위해 입력하신 정보는 목적이 달성된 후 별도의 DB로 옮겨져(종이의 경우 별도의 서류함) 내부 방침 및 기타 관련 법령에 의한 정보보호 사유에 따라(보유 및 이용기간 참조) 일정 기간 저장된 후 파기되어집니다.</p>
+            <p>별도 DB로 옮겨진 개인정보는 법률에 의한 경우가 아니고서는 보유되어지는 이외의 다른 목적으로 이용되지 않습니다.</p>
+            
+            <p>파기방법</p>
+            <p>전자적 파일형태로 저장된 개인정보는 기록을 재생할 수 없는 기술적 방법을 사용하여 삭제합니다.</p>
+            
+            <h2>5. 개인정보 제공</h2>
+            <p>회사는 이용자의 개인정보를 원칙적으로 외부에 제공하지 않습니다. 다만, 아래의 경우에는 예외로 합니다.</p>
+            <p>이용자들이 사전에 동의한 경우 법령의 규정에 의거하거나, 수사 목적으로 법령에 정해진 절차와 방법에 따라 수사기관의 요구가 있는 경우</p>
+            
+            <h2>6. 수집한 개인정보의 위탁</h2>
+            <p>회사는 서비스 이행을 위해 아래와 같이 외부 전문업체에 위탁하여 운영하고 있습니다.</p>
+            
+            <ul>
+              <li>위탁 대상자 : (주)쓰리애니아이앤시</li>
+              <li>위탁업무 내용 : 웹사이트 및 시스템 관리(호스팅 / 유지보수)</li>
+            </ul>
+            <h2>7. 이용자 및 법정대리인의 권리와 그 행사방법</h2>
+            <p>이용자는 언제든지 등록되어 있는 자신의 개인정보를 조회하거나 수정할 수 있으며 가입해지를 요청할 수도 있습니다.</p>
+            <p>이용자들의 개인정보 조회, 수정을 위해서는 '개인정보변경'(또는 '회원정보수정' 등)을 가입해지(동의철회)를 위해서는 "회원탈퇴"를 클릭하여 본인 확인 절차를 거치신 후 직접 열람, 정정 또는 탈퇴가 가능합니다.</p>
+            <p>혹은 개인정보관리책임자에게 서면, 전화 또는 이메일로 연락하시면 지체없이 조치하겠습니다.</p>
+            <p>귀하가 개인정보의 오류에 대한 정정을 요청하신 경우에는 정정을 완료하기 전까지 당해 개인정보를 이용 또는 제공하지 않습니다.</p>
+            <p>또한 잘못된 개인정보를 제3자에게 이미 제공한 경우에는 정정 처리결과를 제3자에게 지체없이 통지하여 정정이 이루어지도록 하겠습니다.</p>
+            <p>회사는 이용자의 요청에 의해 해지 또는 삭제된 개인정보는 "회사가 수집하는 개인정보의 보유 및 이용기간"에 명시된 바에 따라 처리하고 그 외의 용도로 열람 또는 이용할 수 없도록 처리하고 있습니다.</p>
+            <p>만 14세 미만 아동의 경우, 법정대리인이 아동의 개인정보를 조회하거나 수정할 권리, 수집 및 동의를 철회할 권리를 가집니다.</p>
+            
+            <h2>8. 개인정보 자동수집 장치의 설치, 운영 및 그 거부에 관한 사항</h2>
+            <p>회사는 귀하의 정보를 수시로 저장하고 찾아내는 '쿠키(cookie)' 등을 운용합니다.</p> <p>쿠키란 웹사이트를 운영하는데 이용되는 서버가 귀하의 브라우저에 보내는 아주 작은 텍스트 파일로서 귀하의 컴퓨터 하드디스크에 저장됩니다.</p>
+            
+            <p>회사는 다음과 같은 목적을 위해 쿠키를 사용합니다.</p>
+            
+            <p>쿠키 등 사용 목적</p>
+            <p>회원과 비회원의 접속 빈도나 방문 시간 등을 분석, 이용자의 취향과 관심분야를 파악 및 자취 추적, 각종 이벤트 참여 정도 및 방문 회수 파악 등을 통한 타겟 마케팅 및 개인 맞춤 서비스 제공 귀하는 쿠키 설치에 대한 선택권을 가지고 있습니다.</p>
+            <p>따라서, 귀하는 웹브라우저에서 옵션을 설정함으로써 모든 쿠키를 허용하거나, 쿠키가 저장될 때마다 확인을 거치거나, 아니면 모든 쿠키의 저장을 거부할 수도 있습니다.</p>
+            
+            <p>쿠키 설정 거부 방법</p>
+            <p>쿠키 설정을 거부하는 방법으로는 회원님이 사용하시는 웹 브라우저의 옵션을 선택함으로써 모든 쿠키를 허용하거나 쿠키를 저장할 때마다 확인을 거치거나, 모든 쿠키의 저장을 거부할 수 있습니다.</p>
+            
+            <p>설정방법</p>
+            <p>
+              예(인터넷 익스플로어의 경우) : 웹 브라우저 상단의 도구 > 인터넷 옵션 > 개인정보
+              단, 귀하께서 쿠키 설치를 거부하였을 경우 서비스 제공에 어려움이 있을 수 있습니다.
+            </p>
+            
+            <h2>9. 개인정보에 관한 민원서비스</h2>
+            <p>회사는 고객의 개인정보를 보호하고 개인정보와 관련한 불만을 처리하기 위하여 아래와 같이 관련 부서 및 개인정보관리책임자를 지정하고 있습니다.</p>
+            
+            고객서비스 담당 부서
+            부서명 :
+            전화번호 : 1644-9177
+            이메일 :
+            개인정보관리 책임자
+            성명 : 정민우
+            전화번호 : 1644-9177
+            이메일 :
+            기타 개인정보 침해에 대한 신고나 상담이 필요한 경우에 아래 기관에 문의 가능합니다.
+            
+            <ul>
+              <li>개인정보침해신고센터 (privacy.kisa.or.kr / 국번없이 118)</li>
+              <li>대검찰청 사이버수사과 (www.spo.go.kr / 국번없이 1301)</li>
+              <li>경찰청 사이버수사국 (police.go.kr / 국번없이 182)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal privacy2">
+    <div class="modal-content">
+      <a href="#none" class="btn-close"><i class="fa-solid fa-xmark"></i></a>
+      <div class="modal-tit">
+        광고성 문자메세지 수신동의
+      </div>
+      <div class="modal-body">
+        <div class="modal-body-inner">
+          <div class="modal-desc">
+            <p>'(주)헤븐컴퍼니'는 (이하 '회사'는) 고객님의 개인정보를 중요시하며, "정보통신망 이용촉진 및 정보보호"에 관한 법률을 준수하고 있습니다.</p>
+            
+            <p>회사는 개인정보처리방침을 통하여 고객님께서 제공하시는 개인정보가 어떠한 용도와 방식으로 이용되고 있으며, 개인정보보호를 위해 어떠한 조치가 취해지고 있는지 알려드립니다.</p>
+            
+            <p>회사는 개인정보처리방침을 개정하는 경우 웹사이트 공지사항(또는 개별공지)을 통하여 공지할 것입니다.</p>
+            
+            <p>본 방침은 : 2021 년 10 월 01 일 부터 시행됩니다.</p>
+            
+            <p>
+              <h2>1. 수집하는 개인정보 항목</h2>
+              회사는 상담 등을 위해 아래와 같은 개인정보를 수집하고 있습니다.
+            </p>
+            
+            <p>
+              온라인 문의
+              - 수집항목 : 이름, 연락처, 이메일, 문의내용 등
+            </p>
+            
+            <p>
+              <h2>2. 개인정보의 수집 및 이용목적</h2>
+              회사는 수집한 개인정보를 다음의 목적을 위해 활용합니다.
+              서비스 제공에 관한 계약 이행 및 서비스 제공에 따른 문의/답변
+            </p>
+            
+            <p>
+              <h2>3. 개인정보의 보유 및 이용기간</h2>
+              원칙적으로, 개인정보 수집 및 이용목적이 달성된 후에는 해당 정보를 지체 없이 파기합니다. 단, 관계법령의 규정에 의하여 보존할 필요가 있는 경우 회사는 아래와 같이 관계법령에서 정한 일정한 기간 동안 회원정보를 보관합니다.
+            </p>
+            
+            <p>보존 항목 및 결제기록 보존 근거</p>
+            
+            <ul>
+              <li>계약 또는 청약철회 등에 관한 기록 보존 기간 : 3년</li>
+              <li>계약 또는 청약철회 등에 관한 기록 : 5년 (전자상거래등에서의 소비자보호에 관한 법률)</li>
+              <li>대금결제 및 재화 등의 공급에 관한 기록 : 5년 (전자상거래등에서의 소비자보호에 관한 법률)</li>
+              <li>소비자의 불만 또는 분쟁처리에 관한 기록 : 3년 (전자상거래등에서의 소비자보호에 관한 법률)</li>
+            </ul>
+            <p>
+              <h2>4. 개인정보의 파기절차 및 방법</h2>
+              회사는 원칙적으로 개인정보 수집 및 이용목적이 달성된 후에는 해당 정보를 지체없이 파기합니다. 파기절차 및 방법은 다음과 같습니다.
+            </p>
+            
+            <p>파기절차</p>
+            <p>회원님이 회원가입 등을 위해 입력하신 정보는 목적이 달성된 후 별도의 DB로 옮겨져(종이의 경우 별도의 서류함) 내부 방침 및 기타 관련 법령에 의한 정보보호 사유에 따라(보유 및 이용기간 참조) 일정 기간 저장된 후 파기되어집니다.</p>
+            <p>별도 DB로 옮겨진 개인정보는 법률에 의한 경우가 아니고서는 보유되어지는 이외의 다른 목적으로 이용되지 않습니다.</p>
+            
+            <p>파기방법</p>
+            <p>전자적 파일형태로 저장된 개인정보는 기록을 재생할 수 없는 기술적 방법을 사용하여 삭제합니다.</p>
+            
+            <h2>5. 개인정보 제공</h2>
+            <p>회사는 이용자의 개인정보를 원칙적으로 외부에 제공하지 않습니다. 다만, 아래의 경우에는 예외로 합니다.</p>
+            <p>이용자들이 사전에 동의한 경우 법령의 규정에 의거하거나, 수사 목적으로 법령에 정해진 절차와 방법에 따라 수사기관의 요구가 있는 경우</p>
+            
+            <h2>6. 수집한 개인정보의 위탁</h2>
+            <p>회사는 서비스 이행을 위해 아래와 같이 외부 전문업체에 위탁하여 운영하고 있습니다.</p>
+            
+            <ul>
+              <li>위탁 대상자 : (주)쓰리애니아이앤시</li>
+              <li>위탁업무 내용 : 웹사이트 및 시스템 관리(호스팅 / 유지보수)</li>
+            </ul>
+            <h2>7. 이용자 및 법정대리인의 권리와 그 행사방법</h2>
+            <p>이용자는 언제든지 등록되어 있는 자신의 개인정보를 조회하거나 수정할 수 있으며 가입해지를 요청할 수도 있습니다.</p>
+            <p>이용자들의 개인정보 조회, 수정을 위해서는 '개인정보변경'(또는 '회원정보수정' 등)을 가입해지(동의철회)를 위해서는 "회원탈퇴"를 클릭하여 본인 확인 절차를 거치신 후 직접 열람, 정정 또는 탈퇴가 가능합니다.</p>
+            <p>혹은 개인정보관리책임자에게 서면, 전화 또는 이메일로 연락하시면 지체없이 조치하겠습니다.</p>
+            <p>귀하가 개인정보의 오류에 대한 정정을 요청하신 경우에는 정정을 완료하기 전까지 당해 개인정보를 이용 또는 제공하지 않습니다.</p>
+            <p>또한 잘못된 개인정보를 제3자에게 이미 제공한 경우에는 정정 처리결과를 제3자에게 지체없이 통지하여 정정이 이루어지도록 하겠습니다.</p>
+            <p>회사는 이용자의 요청에 의해 해지 또는 삭제된 개인정보는 "회사가 수집하는 개인정보의 보유 및 이용기간"에 명시된 바에 따라 처리하고 그 외의 용도로 열람 또는 이용할 수 없도록 처리하고 있습니다.</p>
+            <p>만 14세 미만 아동의 경우, 법정대리인이 아동의 개인정보를 조회하거나 수정할 권리, 수집 및 동의를 철회할 권리를 가집니다.</p>
+            
+            <h2>8. 개인정보 자동수집 장치의 설치, 운영 및 그 거부에 관한 사항</h2>
+            <p>회사는 귀하의 정보를 수시로 저장하고 찾아내는 '쿠키(cookie)' 등을 운용합니다.</p> <p>쿠키란 웹사이트를 운영하는데 이용되는 서버가 귀하의 브라우저에 보내는 아주 작은 텍스트 파일로서 귀하의 컴퓨터 하드디스크에 저장됩니다.</p>
+            
+            <p>회사는 다음과 같은 목적을 위해 쿠키를 사용합니다.</p>
+            
+            <p>쿠키 등 사용 목적</p>
+            <p>회원과 비회원의 접속 빈도나 방문 시간 등을 분석, 이용자의 취향과 관심분야를 파악 및 자취 추적, 각종 이벤트 참여 정도 및 방문 회수 파악 등을 통한 타겟 마케팅 및 개인 맞춤 서비스 제공 귀하는 쿠키 설치에 대한 선택권을 가지고 있습니다.</p>
+            <p>따라서, 귀하는 웹브라우저에서 옵션을 설정함으로써 모든 쿠키를 허용하거나, 쿠키가 저장될 때마다 확인을 거치거나, 아니면 모든 쿠키의 저장을 거부할 수도 있습니다.</p>
+            
+            <p>쿠키 설정 거부 방법</p>
+            <p>쿠키 설정을 거부하는 방법으로는 회원님이 사용하시는 웹 브라우저의 옵션을 선택함으로써 모든 쿠키를 허용하거나 쿠키를 저장할 때마다 확인을 거치거나, 모든 쿠키의 저장을 거부할 수 있습니다.</p>
+            
+            <p>설정방법</p>
+            <p>
+              예(인터넷 익스플로어의 경우) : 웹 브라우저 상단의 도구 > 인터넷 옵션 > 개인정보
+              단, 귀하께서 쿠키 설치를 거부하였을 경우 서비스 제공에 어려움이 있을 수 있습니다.
+            </p>
+            
+            <h2>9. 개인정보에 관한 민원서비스</h2>
+            <p>회사는 고객의 개인정보를 보호하고 개인정보와 관련한 불만을 처리하기 위하여 아래와 같이 관련 부서 및 개인정보관리책임자를 지정하고 있습니다.</p>
+            
+            고객서비스 담당 부서
+            부서명 :
+            전화번호 : 1644-9177
+            이메일 :
+            개인정보관리 책임자
+            성명 : 정민우
+            전화번호 : 1644-9177
+            이메일 :
+            기타 개인정보 침해에 대한 신고나 상담이 필요한 경우에 아래 기관에 문의 가능합니다.
+            
+            <ul>
+              <li>개인정보침해신고센터 (privacy.kisa.or.kr / 국번없이 118)</li>
+              <li>대검찰청 사이버수사과 (www.spo.go.kr / 국번없이 1301)</li>
+              <li>경찰청 사이버수사국 (police.go.kr / 국번없이 182)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="contain">
+        <div class="footer-content">
+          <div class="foot-logo">
+            <img src="images/logo/Logo-horizontal.png" alt="">
+          </div>
+          <div class="foot-info">
+            <div class="foot-menu">
+              <ul>
+                <li><a href="#none">개인정보처리방침</a></li>
+                <li><a href="#none">서비스이용약관</a></li>
+                <li><a href="#none">이메일무단수집거부</a></li>
+              </ul>
+            </div>
+            <address>
+              회사명 : (주)헤븐컴퍼니
+              <span class="bar"></span>
+              대표 : 천지훈
+              <span class="bar"></span>
+              사업자등록번호 : 756-86-01111
+              <span class="bar"></span>
+              통신판매신고번호 : 제2019-서울강남-00917호
+              <br>
+              주소 : 서울시 강남구 청담동 13-24 502호
+              <span class="bar"></span>
+              개인정보관리책임자 : 정민우
+              <br>
+              입금계좌 : 국민은행
+              <span class="text-brown">450937-01-008363</span>
+              (주)헤븐컴퍼니 
+              <span class="br"></span>
+              신한은행 
+              <span class="text-brown">100-033-428550</span>
+              (주)헤븐컴퍼니 
+              <span class="bar"></span>
+              대표번호 : 1644-9177
+              <br>
+              Copyright © Heaven Company. All Rights Reserved.
+            </address>
+            <p class="foot-desc">본 사이트에서 제공되는 모든 정보는 투자판단의 참고자료이며, 서비스 이용에 따른 최종 책임은 이용자에게 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script
+  src="https://code.jquery.com/jquery-3.7.1.min.js"
+  integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+  crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/script-form2.js"></script>
+</body>
+</html>
