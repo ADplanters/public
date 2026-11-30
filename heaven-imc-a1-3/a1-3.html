@@ -1,95 +1,32 @@
-<?
-header('Content-Type: text/html; charset=UTF-8');
-
-if($_POST["Update_type"]=="Update_now")
-{
-	$_POST["name"]=strip_tags($_POST["name"]);
-	$_POST["tel"]=strip_tags($_POST["tel"]);
-	$_POST["tel2"]=strip_tags($_POST["tel2"]);
-	$_POST["tel3"]=strip_tags($_POST["tel3"]);
-	$_POST["option1"]=strip_tags($_POST["option1"]);
-	$_POST["option2"]=strip_tags($_POST["option2"]);
-	$_POST["time"]=strip_tags($_POST["time"]);
-	
-	$SEND_DATA_ary=array();
-	$SEND_DATA_ary["ITEM"]="11";
-	$SEND_DATA_ary["DBname"]=$_POST["name"];
-	$SEND_DATA_ary["DBphone"]=$_POST["tel"]."-".$_POST["tel2"]."-".$_POST["tel3"];
-	$SEND_DATA_ary["DBfild1"]=$_POST["option1"];
-	$SEND_DATA_ary["DBfild2"]=$_POST["option2"];
-	$SEND_DATA_ary["DBfild3"]=$_POST["time"];
-	$SEND_DATA_ary["DBip"]=$_SERVER["REMOTE_ADDR"];
-
-	$ch = curl_init();
-	curl_setopt ($ch, CURLOPT_URL,"http://anonymus.kr/api/"); //전달할할 URL 
-	curl_setopt ($ch, CURLOPT_HEADER, false);
-	curl_setopt ($ch, CURLOPT_RETURNTRANSFER, 1);
-	curl_setopt ($ch, CURLOPT_CONNECTTIMEOUT, 5);
-	curl_setopt ($ch, CURLOPT_POST, 1);
-	curl_setopt ($ch, CURLOPT_POSTFIELDS, $SEND_DATA_ary);
-	curl_setopt ($ch, CURLOPT_TIMEOUT, 5);
-	curl_exec ($ch);
-	curl_close ($ch);
-?>
-	<script>
-	// alert("금등 종복 받아보기 신청이 완료되었습니다.");
-	location.href="success.html";
-	</script>
-<?
-	exit;
-}
-?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
+  <!-- [수정] 포트폴리오용 정리: 최상단 PHP 블록(즉시 리다이렉트 원인) 및 기존 Google 추적 태그 제거 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>헤븐컴퍼니</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/static/woff2/SUIT.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/f8f74f011f.js" crossorigin="anonymous"></script>
 
-  <!-- Google tag (gtag.js) //헤븐계정 페이지조회 태그 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RE16GE31QZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-RE16GE31QZ');
-</script>
-
-<!-- Google tag (gtag.js) //다비계정 페이지조회 태그 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-11440726914"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-11440726914');
-</script>
-
-
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>헤븐컴퍼니</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/responsive.css">
-    <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/static/woff2/SUIT.css" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/f8f74f011f.js" crossorigin="anonymous"></script>
-
-    <link rel="apple-touch-icon" sizes="57x57" href="images/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="images/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="images/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="images/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="images/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="images/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="images/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="images/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192"  href="images/android-icon-192x192.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
-    <link rel="manifest" href="images/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="images/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
+  <link rel="apple-touch-icon" sizes="57x57" href="images/apple-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="images/apple-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="images/apple-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="images/apple-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="images/apple-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="images/apple-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="images/apple-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="images/apple-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/android-icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+  <link rel="manifest" href="images/manifest.json">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="images/ms-icon-144x144.png">
+  <meta name="theme-color" content="#ffffff">
 </head>
 <body>
   <div class="wrap">
@@ -101,14 +38,15 @@ if($_POST["Update_type"]=="Update_now")
       <div class="form-title">
         <h1>헤븐컴퍼니</h1>
         <h2>
-          <span>&#8251;주의&#8251;</span>
+          <span>※주의※</span>
           허위신청, 본인이 아닐경우 정보전달이 어렵습니다.
         </h2>
       </div>
-      <form class="form-body" action="<?=$_SERVER["PHP_SELF"]?>" method="post">
-          <input name="Update_type" type="hidden" value="Update_now">
+      <!-- [수정] 포트폴리오 정적 데모용: PHP action 및 POST 요청(405 오류 원인) 제거 -->
+      <form class="form-body" action="success.html" method="get">
+        <input name="Update_type" type="hidden" value="Update_now">
         <div>
-          <input type="name" name="name" placeholder="이름을 입력해 주세요">
+          <input type="text" name="name" placeholder="이름을 입력해 주세요">
         </div>
 
         <div class="tellnum">
@@ -136,17 +74,17 @@ if($_POST["Update_type"]=="Update_now")
                     <input type="radio" id="shortHit" name="option1" value="단타">
                     <label for="shortHit" class="radio">단타</label>
                   </li>
-      
+
                   <li>
                     <input type="radio" id="longHit" name="option1" value="장기">
                     <label for="longHit" class="radio">장기</label>
                   </li>
-      
+
                   <li>
                     <input type="radio" id="principalRecovery" name="option1" value="원금회복">
                     <label for="principalRecovery" class="radio">원금회복</label>
                   </li>
-      
+
                   <li>
                     <input type="radio" id="beginner" name="option1" value="초보">
                     <label for="beginner" class="radio">초보</label>
@@ -165,17 +103,17 @@ if($_POST["Update_type"]=="Update_now")
                     <input type="radio" id="investOption1" name="option2" value="1천이하">
                     <label for="investOption1" class="radio">1천이하</label>
                   </li>
-      
+
                   <li>
                     <input type="radio" id="investOption2" name="option2" value="2천이하">
                     <label for="investOption2" class="radio">2천이하</label>
                   </li>
-      
+
                   <li>
                     <input type="radio" id="investOption3" name="option2" value="5천이상">
                     <label for="investOption3" class="radio">5천이상</label>
                   </li>
-      
+
                   <li>
                     <input type="radio" id="investOption4" name="option2" value="계좌없음">
                     <label for="investOption4" class="radio">계좌없음</label>
@@ -202,7 +140,7 @@ if($_POST["Update_type"]=="Update_now")
               </li>
             </ul>
           </li>
-          
+
           <li>
             <ul class="invest invest-time">
               <li><span>관심주</span></li>
@@ -224,7 +162,7 @@ if($_POST["Update_type"]=="Update_now")
             </ul>
           </li>
         </ul>
-          
+
         <ul class="check_box">
           <li class="checkBox check01">
             <label class="checkAllBtn">
@@ -257,36 +195,35 @@ if($_POST["Update_type"]=="Update_now")
               <em></em>
             </label>
           </li>
-      </ul>
-
+        </ul>
       </form>
-        <a href="#none" class="btn-guide">
-          <span>
-            <em>분석자료</em>
-            신청하기
-          </span>
-        </a>
+
+      <a href="#none" class="btn-guide">
+        <span>
+          <em>분석자료</em>
+          신청하기
+        </span>
+      </a>
     </div>
 
-    
     <!-- <div class="content-mid">
       <div class="percent">
-        <p><span id="percent">0</span><span>&#37;</span></p>
+        <p><span id="percent">0</span><span>%</span></p>
         <div class="percentBg"></div>
       </div>
-  
+
       <div class="content-2">
         <ul id="counts">
           <li>
             <p>
               <strong id="count1">0</strong>
-              <span>누적</span>수익률 <em>&#37;</em>
+              <span>누적</span>수익률 <em>%</em>
             </p>
           </li>
           <li>
             <p>
               <strong id="count2">0</strong>
-              <span>평균</span>수익률 <em>&#37;</em>
+              <span>평균</span>수익률 <em>%</em>
             </p>
           </li>
           <li>
@@ -305,8 +242,6 @@ if($_POST["Update_type"]=="Update_now")
     <div class="img-box">
       <img src="images/03.jpg" alt="">
     </div>
-
-
   </div>
 
   <footer>
@@ -319,7 +254,7 @@ if($_POST["Update_type"]=="Update_now")
           <li>NH투자증권 나무 - 제휴은형 계좌전용 0.015%</li>
         </ul>
       </div>
-      
+
       <p>
         * 개인에 따라 주가결과는 달라질 수 있으며
         서비스 이용에 따른 최종책임은 이용자에게 있으니
@@ -337,5 +272,13 @@ if($_POST["Update_type"]=="Update_now")
 
   <script src="js/jquery-3.7.0.min.js"></script>
   <script src="js/script.js"></script>
+
+  <!-- [추가] 포트폴리오 데모용 폼 제출 시 깔끔하게 success.html로 이동 -->
+  <script>
+    document.querySelector('.form-body').addEventListener('submit', function (e) {
+      e.preventDefault();
+      window.location.href = 'success.html';
+    });
+  </script>
 </body>
 </html>
